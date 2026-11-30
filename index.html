@@ -23,41 +23,25 @@ header{background:#fff;border-bottom:1px solid var(--line);padding:17px max(20px
 </style></head><body>
 <header><div class="brand">WEBテスト<span>演習室</span></div><div class="pill">BETA</div></header>
 <main class="wrap">
-<section class="hero"><div class="eyebrow">YOUR STUDY SPACE</div><h1>解いて、振り返って、<br>苦手をなくそう。</h1><p>SPI・TG-WEB対策を、本番に近い形式で練習できる場所。<br>まずはSPIの言語分野からスタート。</p></section>
+<section class="hero"><div class="eyebrow">YOUR STUDY SPACE</div><h1>解いて、振り返って、<br>苦手をなくそう。</h1><p>SPI・TG-WEB対策を、本番に近い形式で練習できる場所。<br>SPI言語の熟語問題を収録。語句・読解分野も順次整理して追加します。</p></section>
 <nav class="tabs"><button class="tab active" data-tab="spi">SPI</button><button class="tab" data-tab="tg">TG-WEB</button></nav>
 <section id="home" class="panel">
 <div class="stats"><div class="stat"><small>累計回答数</small><strong id="total">0</strong></div><div class="stat"><small>正答率</small><strong id="rate">—</strong></div><div class="stat"><small>復習待ち</small><strong id="missed">0</strong></div></div>
 <h2 style="margin:4px 0 8px">SPI 演習メニュー</h2><p style="color:var(--muted);margin:0">問題を解いたあと、正解と解説を確認できます。</p>
-<div class="actions"><button class="btn" id="start">言語｜熟語の成り立ち方を解く</button><button class="btn secondary" id="reviewBtn">間違えた問題を復習</button></div>
-<p class="note">現在はExcelの解答と問題文の意味が対応していると確認できた熟語問題を先行収録しています。選択肢は演習用に作成したものです。元のExcelにない選択肢を追加した問題であることを明示しています。</p>
+<div class="actions"><button class="btn" id="start">言語｜熟語の成り立ち方（68問）</button><button class="btn secondary" id="reviewBtn">間違えた問題を復習</button></div>
+<p class="note">Excel完全版のSPI言語シートから、熟語の成り立ち方68問を収録。選択肢は演習用に再構成しています（Excel原本の選択肢ではありません）。語句並べ替え・文完成・空欄補充・文章読解は、選択肢や本文との対応を確認してから追加します。</p>
 </section>
 <section id="quiz" class="panel hidden">
-<div class="question-head"><span id="count">問題 1 / 12</span><span class="timer" id="timer">15:00</span></div><div class="progress"><div id="bar"></div></div>
+<div class="question-head"><span id="count">問題 1 / 68</span><span class="timer" id="timer">15:00</span></div><div class="progress"><div id="bar"></div></div>
 <div class="qtitle">次の熟語の成り立ち方として、最も適切なものを選びなさい。</div><div class="prompt" id="prompt"></div><div class="choices" id="choices"></div>
 <div id="feedback" class="feedback hidden"></div>
 <div class="actions"><button class="btn" id="next" disabled>次の問題へ</button><button class="btn secondary" id="quit">中断する</button></div>
 </section>
-<section id="result" class="panel hidden"><div class="result"><div class="eyebrow">RESULT</div><h2>おつかれさま！</h2><div class="score" id="score">0 / 12</div><p id="summary" style="color:var(--muted)"></p></div><div id="reviews"></div><div class="actions"><button class="btn" id="again">もう一度解く</button><button class="btn secondary" id="toHome">メニューへ戻る</button></div></section>
+<section id="result" class="panel hidden"><div class="result"><div class="eyebrow">RESULT</div><h2>おつかれさま！</h2><div class="score" id="score">0 / 68</div><p id="summary" style="color:var(--muted)"></p></div><div id="reviews"></div><div class="actions"><button class="btn" id="again">もう一度解く</button><button class="btn secondary" id="toHome">メニューへ戻る</button></div></section>
 <section id="tgpanel" class="panel hidden"><h2>TG-WEB</h2><p style="color:var(--muted);line-height:1.8">SPIの問題形式を整えたあと、TG-WEBの言語・非言語・英語を追加していくよ。</p><span class="pill">準備中</span></section>
 </main>
 <script>
-const questions=[
-{word:"着脱",answer:"反対の意味",why:"「着」は身につけること、「脱」は取り去ること。互いに反対の意味を表す漢字を組み合わせています。"},
-{word:"直立",answer:"前が後を修飾",why:"「直（まっすぐに）」が「立」を詳しく説明し、「まっすぐに立つ」という意味になります。"},
-{word:"美談",answer:"前が後を修飾",why:"「美」が「談」を修飾し、「美しい話」という意味になります。"},
-{word:"防火",answer:"動詞の後に目的語",why:"「火を防ぐ」と言い換えられ、「防ぐ」という動作の対象が「火」です。"},
-{word:"独演",answer:"前が後を修飾",why:"「独りで演じる」という意味で、「独」が「演」のあり方を説明しています。"},
-{word:"帳簿",answer:"似た意味",why:"「帳」と「簿」は、どちらも記録・帳面に関係する似た意味の漢字です。"},
-{word:"出荷",answer:"動詞の後に目的語",why:"「荷を出す」と言い換えられ、「出す」という動作の対象が「荷」です。"},
-{word:"納税",answer:"動詞の後に目的語",why:"「税を納める」と言い換えられ、「納める」という動作の対象が「税」です。"},
-{word:"陰陽",answer:"反対の意味",why:"「陰」と「陽」は、対になる反対の概念を表します。"},
-{word:"下降",answer:"似た意味",why:"「下」と「降」は、どちらも下へ向かう意味を持ち、似た意味を重ねています。"},
-{word:"地震",answer:"主語と述語の関係",why:"「地が震える」と言い換えられ、「地」が主語、「震える」が述語にあたります。"},
-{word:"賞罰",answer:"反対の意味",why:"「賞」はほめて報いること、「罰」は罪などに対して制裁を加えること。対になる意味です。"},
-{word:"円卓",answer:"前が後を修飾",why:"「円」が「卓」を修飾し、「円形のテーブル」という意味になります。"},
-{word:"気楽",answer:"主語と述語の関係",why:"「気が楽」と言い換えられ、「気」が主語、「楽」が述語にあたります。"},
-{word:"強敵",answer:"前が後を修飾",why:"「強」が「敵」を修飾し、「強い敵」という意味になります。"}
-];
+const questions=[{"word":"選択","answer":"どれにもあてはまらない","why":"上の分類には当てはまらない熟語として、Excelの解答に基づいています。"},{"word":"着脱","answer":"反対の意味","why":"二つの漢字が反対・対になる意味を表しています。"},{"word":"直立","answer":"前が後を修飾","why":"前の漢字が後ろの漢字の性質や状態を詳しく説明しています。"},{"word":"美談","answer":"前が後を修飾","why":"前の漢字が後ろの漢字の性質や状態を詳しく説明しています。"},{"word":"防火","answer":"動詞の後に目的語","why":"「〜を…する」の形に言い換えられ、後ろの漢字が動作の対象になります。"},{"word":"吉凶","answer":"どれにもあてはまらない","why":"上の分類には当てはまらない熟語として、Excelの解答に基づいています。"},{"word":"独演","answer":"前が後を修飾","why":"前の漢字が後ろの漢字の性質や状態を詳しく説明しています。"},{"word":"帳簿","answer":"似た意味","why":"二つの漢字が近い意味を表し、意味を重ねています。"},{"word":"出荷","answer":"動詞の後に目的語","why":"「〜を…する」の形に言い換えられ、後ろの漢字が動作の対象になります。"},{"word":"納税","answer":"動詞の後に目的語","why":"「〜を…する」の形に言い換えられ、後ろの漢字が動作の対象になります。"},{"word":"悪事","answer":"どれにもあてはまらない","why":"上の分類には当てはまらない熟語として、Excelの解答に基づいています。"},{"word":"陰陽","answer":"反対の意味","why":"二つの漢字が反対・対になる意味を表しています。"},{"word":"下降","answer":"似た意味","why":"二つの漢字が近い意味を表し、意味を重ねています。"},{"word":"地震","answer":"主語と述語の関係","why":"「〜が…する／〜が…である」の形に言い換えられます。"},{"word":"増進","answer":"似た意味","why":"二つの漢字が近い意味を表し、意味を重ねています。"},{"word":"稽古","answer":"動詞の後に目的語","why":"「〜を…する」の形に言い換えられ、後ろの漢字が動作の対象になります。"},{"word":"指名","answer":"動詞の後に目的語","why":"「〜を…する」の形に言い換えられ、後ろの漢字が動作の対象になります。"},{"word":"賞罰","answer":"反対の意味","why":"二つの漢字が反対・対になる意味を表しています。"},{"word":"添加","answer":"似た意味","why":"二つの漢字が近い意味を表し、意味を重ねています。"},{"word":"傍聴","answer":"どれにもあてはまらない","why":"上の分類には当てはまらない熟語として、Excelの解答に基づいています。"},{"word":"円卓","answer":"前が後を修飾","why":"前の漢字が後ろの漢字の性質や状態を詳しく説明しています。"},{"word":"禁酒","answer":"どれにもあてはまらない","why":"上の分類には当てはまらない熟語として、Excelの解答に基づいています。"},{"word":"享受","answer":"似た意味","why":"二つの漢字が近い意味を表し、意味を重ねています。"},{"word":"気楽","answer":"主語と述語の関係","why":"「〜が…する／〜が…である」の形に言い換えられます。"},{"word":"汽笛","answer":"前が後を修飾","why":"前の漢字が後ろの漢字の性質や状態を詳しく説明しています。"},{"word":"強敵","answer":"前が後を修飾","why":"前の漢字が後ろの漢字の性質や状態を詳しく説明しています。"},{"word":"継続","answer":"どれにもあてはまらない","why":"上の分類には当てはまらない熟語として、Excelの解答に基づいています。"},{"word":"昇天","answer":"動詞の後に目的語","why":"「〜を…する」の形に言い換えられ、後ろの漢字が動作の対象になります。"},{"word":"遺失","answer":"似た意味","why":"二つの漢字が近い意味を表し、意味を重ねています。"},{"word":"仮説","answer":"どれにもあてはまらない","why":"上の分類には当てはまらない熟語として、Excelの解答に基づいています。"},{"word":"飢餓","answer":"似た意味","why":"二つの漢字が近い意味を表し、意味を重ねています。"},{"word":"国交","answer":"主語と述語の関係","why":"「〜が…する／〜が…である」の形に言い換えられます。"},{"word":"悲喜","answer":"反対の意味","why":"二つの漢字が反対・対になる意味を表しています。"},{"word":"凝視","answer":"前が後を修飾","why":"前の漢字が後ろの漢字の性質や状態を詳しく説明しています。"},{"word":"反映","answer":"似た意味","why":"二つの漢字が近い意味を表し、意味を重ねています。"},{"word":"功罪","answer":"反対の意味","why":"二つの漢字が反対・対になる意味を表しています。"},{"word":"徹夜","answer":"どれにもあてはまらない","why":"上の分類には当てはまらない熟語として、Excelの解答に基づいています。"},{"word":"供給","answer":"似た意味","why":"二つの漢字が近い意味を表し、意味を重ねています。"},{"word":"河岸","answer":"前が後を修飾","why":"前の漢字が後ろの漢字の性質や状態を詳しく説明しています。"},{"word":"仮病","answer":"前が後を修飾","why":"前の漢字が後ろの漢字の性質や状態を詳しく説明しています。"},{"word":"私選","answer":"主語と述語の関係","why":"「〜が…する／〜が…である」の形に言い換えられます。"},{"word":"超越","answer":"どれにもあてはまらない","why":"上の分類には当てはまらない熟語として、Excelの解答に基づいています。"},{"word":"入学","answer":"動詞の後に目的語","why":"「〜を…する」の形に言い換えられ、後ろの漢字が動作の対象になります。"},{"word":"快晴","answer":"前が後を修飾","why":"前の漢字が後ろの漢字の性質や状態を詳しく説明しています。"},{"word":"錯誤","answer":"似た意味","why":"二つの漢字が近い意味を表し、意味を重ねています。"},{"word":"殺菌","answer":"どれにもあてはまらない","why":"上の分類には当てはまらない熟語として、Excelの解答に基づいています。"},{"word":"諾否","answer":"反対の意味","why":"二つの漢字が反対・対になる意味を表しています。"},{"word":"障害","answer":"似た意味","why":"二つの漢字が近い意味を表し、意味を重ねています。"},{"word":"欠陥","answer":"似た意味","why":"二つの漢字が近い意味を表し、意味を重ねています。"},{"word":"硬軟","answer":"反対の意味","why":"二つの漢字が反対・対になる意味を表しています。"},{"word":"辛勝","answer":"どれにもあてはまらない","why":"上の分類には当てはまらない熟語として、Excelの解答に基づいています。"},{"word":"断絶","answer":"似た意味","why":"二つの漢字が近い意味を表し、意味を重ねています。"},{"word":"変心","answer":"動詞の後に目的語","why":"「〜を…する」の形に言い換えられ、後ろの漢字が動作の対象になります。"},{"word":"棄却","answer":"似た意味","why":"二つの漢字が近い意味を表し、意味を重ねています。"},{"word":"養蚕","answer":"反対の意味","why":"二つの漢字が反対・対になる意味を表しています。"},{"word":"幸福","answer":"似た意味","why":"二つの漢字が近い意味を表し、意味を重ねています。"},{"word":"鈍器","answer":"前が後を修飾","why":"前の漢字が後ろの漢字の性質や状態を詳しく説明しています。"},{"word":"往復","answer":"反対の意味","why":"二つの漢字が反対・対になる意味を表しています。"},{"word":"好漢","answer":"前が後を修飾","why":"前の漢字が後ろの漢字の性質や状態を詳しく説明しています。"},{"word":"火災","answer":"前が後を修飾","why":"前の漢字が後ろの漢字の性質や状態を詳しく説明しています。"},{"word":"分割","answer":"どれにもあてはまらない","why":"上の分類には当てはまらない熟語として、Excelの解答に基づいています。"},{"word":"失脚","answer":"動詞の後に目的語","why":"「〜を…する」の形に言い換えられ、後ろの漢字が動作の対象になります。"},{"word":"光陰","answer":"反対の意味","why":"二つの漢字が反対・対になる意味を表しています。"},{"word":"入門","answer":"動詞の後に目的語","why":"「〜を…する」の形に言い換えられ、後ろの漢字が動作の対象になります。"},{"word":"善意","answer":"どれにもあてはまらない","why":"上の分類には当てはまらない熟語として、Excelの解答に基づいています。"},{"word":"私立","answer":"主語と述語の関係","why":"「〜が…する／〜が…である」の形に言い換えられます。"},{"word":"建設","answer":"似た意味","why":"二つの漢字が近い意味を表し、意味を重ねています。"},{"word":"帰結","answer":"似た意味","why":"二つの漢字が近い意味を表し、意味を重ねています。"}];
 const labels=["似た意味","反対の意味","前が後を修飾","動詞の後に目的語","主語と述語の関係","どれにもあてはまらない"];
 const $=id=>document.getElementById(id);let list=[],idx=0,answers=[],selected=null,interval=null,seconds=900,reviewMode=false;
 let history=JSON.parse(localStorage.getItem("webtest-history")||"[]");
