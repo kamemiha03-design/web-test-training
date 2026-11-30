@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7fb"><title>WEBテスト演習室</title>
+<style>
+:root{--ink:#17243a;--muted:#6e7b90;--line:#e3e8f0;--blue:#315de7;--pale:#edf2ff;--green:#16845b;--red:#c24c4c}
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:17px max(20px,calc((100% - 980px)/2));display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:850;letter-spacing:.02em}.brand span{color:var(--blue)}.wrap{max-width:900px;margin:34px auto;padding:0 18px}
+.eyebrow{font-size:12px;font-weight:800;color:var(--blue);letter-spacing:.12em}.hero h1{font-size:clamp(27px,5vw,40px);line-height:1.25;margin:10px 0}.hero p{color:var(--muted);line-height:1.8;margin:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:25px 0}.tab{border:1px solid var(--line);background:white;border-radius:999px;padding:9px 15px;font-weight:700;color:#506078}.tab.active{background:var(--ink);border-color:var(--ink);color:white}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 10px 35px #263b5b0a}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.stat{background:#f7f9fc;border-radius:14px;padding:14px}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:23px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.btn{border:0;border-radius:12px;padding:13px 18px;background:var(--blue);color:white;font-weight:800;cursor:pointer}.btn.secondary{background:#eef1f6;color:var(--ink)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.note{font-size:13px;color:var(--muted);line-height:1.7;margin-top:15px}.question-head{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px;font-weight:700}.timer{font-variant-numeric:tabular-nums;color:var(--blue);font-size:16px}
+.progress{height:6px;background:#edf0f5;border-radius:9px;margin:14px 0 24px;overflow:hidden}.progress div{height:100%;background:var(--blue);width:0;transition:width .2s}
+.qtitle{font-size:13px;color:var(--muted);font-weight:700}.prompt{font-size:clamp(22px,4vw,30px);font-weight:850;margin:12px 0 22px;line-height:1.5}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{background:white;border:1.5px solid var(--line);border-radius:13px;padding:15px;text-align:left;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;display:flex;gap:12px;align-items:center}.choice:hover{border-color:#9aadef;background:#fafbff}.choice.selected{border-color:var(--blue);background:var(--pale)}.choice .letter{width:26px;height:26px;border-radius:8px;background:#f0f2f6;display:grid;place-items:center;font-size:12px;flex-shrink:0}.choice.selected .letter{background:var(--blue);color:white}
+.feedback{margin-top:18px;padding:16px;border-radius:13px;background:#f5f7fa;line-height:1.75}.feedback.good{background:#eaf7f1}.feedback.bad{background:#fff0f0}.feedback strong{display:block;margin-bottom:5px}
+.result{text-align:center;padding:18px 0}.score{font-size:52px;font-weight:900;color:var(--blue)}.review{border-top:1px solid var(--line);padding:16px 0;text-align:left}.review p{margin:7px 0;color:var(--muted);font-size:14px;line-height:1.7}
+.hidden{display:none!important}.pill{display:inline-block;border-radius:99px;padding:4px 9px;background:#edf2ff;color:var(--blue);font-size:12px;font-weight:800}
+@media(max-width:600px){.wrap{margin:23px auto}.panel{padding:18px}.choices{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:20px}}
+</style></head><body>
+<header><div class="brand">WEBテスト<span>演習室</span></div><div class="pill">BETA</div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">YOUR STUDY SPACE</div><h1>解いて、振り返って、<br>苦手をなくそう。</h1><p>SPI・TG-WEB対策を、本番に近い形式で練習できる場所。<br>まずはSPIの言語分野からスタート。</p></section>
+<nav class="tabs"><button class="tab active" data-tab="spi">SPI</button><button class="tab" data-tab="tg">TG-WEB</button></nav>
+<section id="home" class="panel">
+<div class="stats"><div class="stat"><small>累計回答数</small><strong id="total">0</strong></div><div class="stat"><small>正答率</small><strong id="rate">—</strong></div><div class="stat"><small>復習待ち</small><strong id="missed">0</strong></div></div>
+<h2 style="margin:4px 0 8px">SPI 演習メニュー</h2><p style="color:var(--muted);margin:0">問題を解いたあと、正解と解説を確認できます。</p>
+<div class="actions"><button class="btn" id="start">言語｜熟語の成り立ち方を解く</button><button class="btn secondary" id="reviewBtn">間違えた問題を復習</button></div>
+<p class="note">現在はExcelの解答と問題文の意味が対応していると確認できた熟語問題を先行収録しています。選択肢は演習用に作成したものです。元のExcelにない選択肢を追加した問題であることを明示しています。</p>
+</section>
+<section id="quiz" class="panel hidden">
+<div class="question-head"><span id="count">問題 1 / 12</span><span class="timer" id="timer">15:00</span></div><div class="progress"><div id="bar"></div></div>
+<div class="qtitle">次の熟語の成り立ち方として、最も適切なものを選びなさい。</div><div class="prompt" id="prompt"></div><div class="choices" id="choices"></div>
+<div id="feedback" class="feedback hidden"></div>
+<div class="actions"><button class="btn" id="next" disabled>次の問題へ</button><button class="btn secondary" id="quit">中断する</button></div>
+</section>
+<section id="result" class="panel hidden"><div class="result"><div class="eyebrow">RESULT</div><h2>おつかれさま！</h2><div class="score" id="score">0 / 12</div><p id="summary" style="color:var(--muted)"></p></div><div id="reviews"></div><div class="actions"><button class="btn" id="again">もう一度解く</button><button class="btn secondary" id="toHome">メニューへ戻る</button></div></section>
+<section id="tgpanel" class="panel hidden"><h2>TG-WEB</h2><p style="color:var(--muted);line-height:1.8">SPIの問題形式を整えたあと、TG-WEBの言語・非言語・英語を追加していくよ。</p><span class="pill">準備中</span></section>
+</main>
+<script>
+const questions=[
+{word:"着脱",answer:"反対の意味",why:"「着」は身につけること、「脱」は取り去ること。互いに反対の意味を表す漢字を組み合わせています。"},
+{word:"直立",answer:"前が後を修飾",why:"「直（まっすぐに）」が「立」を詳しく説明し、「まっすぐに立つ」という意味になります。"},
+{word:"美談",answer:"前が後を修飾",why:"「美」が「談」を修飾し、「美しい話」という意味になります。"},
+{word:"防火",answer:"動詞の後に目的語",why:"「火を防ぐ」と言い換えられ、「防ぐ」という動作の対象が「火」です。"},
+{word:"独演",answer:"前が後を修飾",why:"「独りで演じる」という意味で、「独」が「演」のあり方を説明しています。"},
+{word:"帳簿",answer:"似た意味",why:"「帳」と「簿」は、どちらも記録・帳面に関係する似た意味の漢字です。"},
+{word:"出荷",answer:"動詞の後に目的語",why:"「荷を出す」と言い換えられ、「出す」という動作の対象が「荷」です。"},
+{word:"納税",answer:"動詞の後に目的語",why:"「税を納める」と言い換えられ、「納める」という動作の対象が「税」です。"},
+{word:"陰陽",answer:"反対の意味",why:"「陰」と「陽」は、対になる反対の概念を表します。"},
+{word:"下降",answer:"似た意味",why:"「下」と「降」は、どちらも下へ向かう意味を持ち、似た意味を重ねています。"},
+{word:"地震",answer:"主語と述語の関係",why:"「地が震える」と言い換えられ、「地」が主語、「震える」が述語にあたります。"},
+{word:"賞罰",answer:"反対の意味",why:"「賞」はほめて報いること、「罰」は罪などに対して制裁を加えること。対になる意味です。"},
+{word:"円卓",answer:"前が後を修飾",why:"「円」が「卓」を修飾し、「円形のテーブル」という意味になります。"},
+{word:"気楽",answer:"主語と述語の関係",why:"「気が楽」と言い換えられ、「気」が主語、「楽」が述語にあたります。"},
+{word:"強敵",answer:"前が後を修飾",why:"「強」が「敵」を修飾し、「強い敵」という意味になります。"}
+];
+const labels=["似た意味","反対の意味","前が後を修飾","動詞の後に目的語","主語と述語の関係","どれにもあてはまらない"];
+const $=id=>document.getElementById(id);let list=[],idx=0,answers=[],selected=null,interval=null,seconds=900,reviewMode=false;
+let history=JSON.parse(localStorage.getItem("webtest-history")||"[]");
+function save(){localStorage.setItem("webtest-history",JSON.stringify(history));refreshStats()}
+function refreshStats(){let total=history.length,correct=history.filter(x=>x.ok).length;$("total").textContent=total;$("rate").textContent=total?Math.round(correct/total*100)+"%":"—";$("missed").textContent=history.filter(x=>!x.ok).length}
+function show(id){["home","quiz","result","tgpanel"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function start(review=false){reviewMode=review;list=review?questions.filter(q=>history.some(h=>h.word===q.word&&!h.ok)):questions.slice();if(!list.length){alert("復習する問題はまだないよ！");return}idx=0;answers=[];seconds=900;show("quiz");clearInterval(interval);interval=setInterval(()=>{seconds--;timer();if(seconds<=0)finish()},1000);render()}
+function timer(){$("timer").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")}
+function render(){selected=null;let q=list[idx];$("count").textContent="問題 "+(idx+1)+" / "+list.length;$("bar").style.width=(idx/list.length*100)+"%";$("prompt").textContent=q.word;$("feedback").classList.add("hidden");$("next").disabled=true;$("next").textContent=idx===list.length-1?"採点する":"次の問題へ";$("choices").innerHTML="";labels.forEach((label,i)=>{let b=document.createElement("button");b.className="choice";b.innerHTML='<span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+label+'</span>';b.onclick=()=>choose(label,b);$("choices").appendChild(b)})}
+function choose(label,button){if(selected!==null)return;selected=label;let q=list[idx],ok=label===q.answer;answers.push({q,selected:label,ok});document.querySelectorAll(".choice").forEach(b=>{b.disabled=true;if(b.textContent.includes(q.answer))b.classList.add("selected")});let f=$("feedback");f.className="feedback "+(ok?"good":"bad");f.innerHTML="<strong>"+(ok?"正解！":"不正解")+"</strong>正解："+q.answer+"<br>"+q.why;history.push({word:q.word,ok});save();$("next").disabled=false}
+function finish(){clearInterval(interval);show("result");let correct=answers.filter(a=>a.ok).length;$("score").textContent=correct+" / "+answers.length;$("summary").textContent="正答率 "+Math.round(correct/answers.length*100)+"%。間違えた問題は復習メニューからもう一度解けるよ。";$("reviews").innerHTML=answers.map(a=>'<div class="review"><strong>'+a.q.word+'｜'+(a.ok?"正解":"不正解")+'</strong><p>あなたの回答：'+a.selected+'<br>正解：'+a.q.answer+'<br>'+a.q.why+'</p></div>').join("")}
+$("start").onclick=()=>start(false);$("reviewBtn").onclick=()=>start(true);$("next").onclick=()=>{if(idx<list.length-1){idx++;render()}else finish()};$("quit").onclick=()=>{clearInterval(interval);show("home")};$("again").onclick=()=>start(false);$("toHome").onclick=()=>show("home");
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));show(b.dataset.tab==="tg"?"tgpanel":"home")});refreshStats();
+</script></body></html>
