@@ -7,8 +7,8 @@
 </style></head><body><header><div class="brand">SPI <b>言語演習室</b></div><span class="pill">Excel取込対応</span></header>
 <main><section><div class="eyebrow">SPI VERBAL PRACTICE</div><h1>問題を読み込んで、<br>本番形式で練習しよう。</h1><p class="muted">完全版Excelと共有用Excelを読み込み、元の問題文・解答候補・選択肢欄をできるだけそのまま使う演習室。</p></section>
 <section id="home" class="panel"><div class="stats"><div class="stat"><small>登録データ数</small><strong id="totalQ">0</strong></div><div class="stat"><small>回答した問題</small><strong id="answered">0</strong></div><div class="stat"><small>復習リスト</small><strong id="missed">0</strong></div></div>
-<h2>Excelから問題を読み込む</h2><p class="muted">2つのExcelを同時に選ぶと、問題文・解答・共有用ファイルにある選択肢欄を照合するよ。読み込んだデータはこのブラウザに保存される。</p>
-<div class="toolbar"><input id="excelFiles" class="field" type="file" accept=".xlsx,.xls" multiple></div><div class="actions"><button class="btn" id="importBtn">Excelを読み込む</button><button class="btn alt" id="clearBtn">読み込みデータを消去</button></div>
+<h2>Excelから問題を読み込む</h2><p class="muted">作成済みのSPIデータJSONを1つ選ぶか、完全版Excelと共有用Excelを同時に選んでね。読み込んだデータはこのブラウザに保存される。</p>
+<div class="toolbar"><input id="excelFiles" class="field" type="file" accept=".xlsx,.xls,.json" multiple></div><div class="actions"><button class="btn" id="importBtn">Excelを読み込む</button><button class="btn alt" id="clearBtn">読み込みデータを消去</button></div>
 <div id="importStatus" class="notice">まだExcelデータは読み込まれていません。完全版と共有用の両方を選択してね。</div>
 <div class="notice"><b>読み込み対象</b><br>・WEBテスト解答集完全版.xlsx の「SPI 言語」シート<br>・WEBテスト解答集＿共有用.xlsx の「SPI 言語」シート<br>選択肢が原本にない問題には、選択肢を勝手に追加しないよ。「？」付きの解答は正誤未確認として扱う。</div>
 <h2>演習メニュー</h2><div class="toolbar"><select id="category" class="field"><option value="all">全分野からランダム</option><option>熟語の成り立ち</option><option>文完成</option><option>語句並べ替え</option><option>空欄補充</option><option>文章題</option><option>その他</option></select><select id="amount" class="field"><option value="10">10問</option><option value="20">20問</option><option value="all">全問</option></select></div>
@@ -35,7 +35,7 @@ async function importExcel(){
  $('importBtn').disabled=true;$('importStatus').textContent='Excelを解析中…';
  try{
   let mainRows=[],shareRows=[];
-  for(const file of files){const wb=await readSheet(file);const sheet=wb.Sheets['SPI 言語']||wb.Sheets['SPI  言語']||wb.Sheets['SPI 言語 '];if(!sheet)continue;const rows=XLSX.utils.sheet_to_json(sheet,{header:1,defval:''});
+  for(const file of files){if(file.name.toLowerCase().endsWith('.json')){const data=JSON.parse(await file.text());if(!Array.isArray(data)||!data.every(x=>x&&x.prompt&&x.category))throw new Error('JSONデータの形式が正しくありません。');bank=data;save();$('importStatus').textContent='JSON読み込み完了：'+bank.length.toLocaleString()+'件。すぐに演習できます。';return;}const wb=await readSheet(file);const sheet=wb.Sheets['SPI 言語']||wb.Sheets['SPI  言語']||wb.Sheets['SPI 言語 '];if(!sheet)continue;const rows=XLSX.utils.sheet_to_json(sheet,{header:1,defval:''});
    const isShared=rows.some(r=>r.length>3&&r.slice(2).some(v=>String(v).trim()!==''));if(isShared)shareRows=rows;else mainRows=rows;
   }
   if(!mainRows.length&&!shareRows.length)throw new Error('選択したExcelに「SPI 言語」シートが見つかりません。');
